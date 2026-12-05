@@ -30,7 +30,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   useGsapAnimations(mainRef, location.pathname);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#141316] text-[#F4F1EA]">
+    <div className="min-h-screen flex flex-col bg-[#141316] text-[#F4F1EA] overflow-x-clip">
       {/* Sticky Top Navigation Bar (<= 64px height on mobile to obey 15% sticky cap) */}
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#141316]/95 backdrop-blur-md">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">

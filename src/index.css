@@ -21,13 +21,11 @@
     color: #F4F1EA;
     font-family: "PT Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: smooth;
-    overflow-x: clip;
   }
 
   body {
     background-color: #141316;
     color: #F4F1EA;
-    overflow-x: clip;
     letter-spacing: 0.01em;
   }
 
