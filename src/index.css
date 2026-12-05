@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Libre Baskerville", Georgia, serif;
+  --font-sans: "PT Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-nocturne: #141316;
+  --color-nocturne-surface: #1B1A1F;
+  --color-nocturne-elevated: #222027;
+  --color-gold: #F2CA50;
+  --color-gold-dim: #C9A234;
+  --color-crimson: #B1031E;
+  --color-ivory: #F4F1EA;
+  --color-muted: #A4A0A8;
+}
+
+@layer base {
+  html {
+    background-color: #141316;
+    color: #F4F1EA;
+    font-family: "PT Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #141316;
+    color: #F4F1EA;
+    overflow-x: clip;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Libre Baskerville", Georgia, serif;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-track {
+    animation: none;
+  }
+}

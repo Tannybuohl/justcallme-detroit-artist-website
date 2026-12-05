@@ -1,0 +1,6 @@
+{
+  "name": "JustCallMe Detroit — Official Artist Website",
+  "description": "Official artist website for JustCallMe_Detroit, independent hip-hop, R&B, Soul Trap, and Pain Music artist from Detroit, Michigan. Signed to No Walls Records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
