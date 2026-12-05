@@ -8,7 +8,7 @@ interface SoundCloudEmbedProps {
 
 export const SoundCloudEmbed: React.FC<SoundCloudEmbedProps> = ({ track, compact = false }) => {
   return (
-    <article className="gsap-stagger-item group border border-white/10 bg-[#1B1A1F] transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:border-[#F2CA50]/45">
+    <article className="gsap-stagger-item group card-gold-hover border border-white/10 bg-[#1B1A1F]">
       <div className="p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="min-w-0">

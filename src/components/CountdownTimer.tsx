@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ARTIST_INFO } from '../data/artistData';
 
 interface TimeLeft {
@@ -29,6 +29,7 @@ function calculateTimeLeft(): TimeLeft {
 
 export const CountdownTimer: React.FC = () => {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => calculateTimeLeft());
+  const prevValuesRef = useRef<Record<string, string>>({});
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -61,19 +62,30 @@ export const CountdownTimer: React.FC = () => {
       aria-live="off"
       aria-label="Countdown to NOW THEY SEEING ME album release"
     >
-      {units.map((unit) => (
-        <div
-          key={unit.label}
-          className="border border-[#F2CA50]/25 bg-[#1B1A1F] px-2 py-3 sm:px-4 sm:py-4 text-center"
-        >
-          <div className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#F2CA50] leading-none">
-            {unit.value}
+      {units.map((unit) => {
+        const prev = prevValuesRef.current[unit.label];
+        const didChange = prev !== undefined && prev !== unit.value;
+        prevValuesRef.current[unit.label] = unit.value;
+
+        return (
+          <div
+            key={unit.label}
+            className="border border-[#F2CA50]/25 bg-[#1B1A1F] px-2 py-3 sm:px-4 sm:py-4 text-center overflow-hidden"
+          >
+            <div className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#F2CA50] leading-none">
+              <span
+                key={didChange ? `${unit.label}-${unit.value}` : unit.label}
+                className={didChange ? 'animate-digit-flip' : 'inline-block'}
+              >
+                {unit.value}
+              </span>
+            </div>
+            <div className="mt-2 font-mono text-[11px] uppercase tracking-widest text-[#A4A0A8]">
+              {unit.label}
+            </div>
           </div>
-          <div className="mt-2 font-mono text-[11px] uppercase tracking-widest text-[#A4A0A8]">
-            {unit.label}
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 };

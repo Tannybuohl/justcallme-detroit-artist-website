@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, CheckCircle2, Copy, ExternalLink, Mail } from 'lucide-react';
 import { ARTIST_INFO, PLATFORM_LINKS } from '../data/artistData';
 import { PlatformGlyph } from '../components/PlatformIcons';
+import { SplitText } from '../components/AnimatedText';
 
 type TopicOption = 'show' | 'feature' | 'collab' | 'DJ booking';
 
@@ -45,7 +46,7 @@ export const ConnectPage: React.FC = () => {
             {ARTIST_INFO.name} · {ARTIST_INFO.label}
           </p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#F4F1EA]">
-            Tap in with Detroit
+            <SplitText text="Tap in with Detroit" mode="chars" />
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#A4A0A8] leading-relaxed">
             Official streaming destinations, social channels, and direct business inquiries for shows, features, collaborations, and DJ bookings.
@@ -60,7 +61,7 @@ export const ConnectPage: React.FC = () => {
             Official Streaming
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold text-[#F4F1EA]">
-            Streaming Platforms
+            <SplitText text="Streaming Platforms" mode="words" />
           </h2>
         </div>
 
@@ -71,10 +72,13 @@ export const ConnectPage: React.FC = () => {
               href={platform.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="gsap-stagger-item group border border-white/15 bg-[#1B1A1F] p-6 flex flex-col justify-between gap-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F2CA50]/60"
+              className="gsap-stagger-item card-gold-hover group border border-white/15 bg-[#1B1A1F] p-6 flex flex-col justify-between gap-6"
             >
               <div className="flex items-center justify-between">
-                <PlatformGlyph id={platform.id} className="w-7 h-7 text-[#F2CA50]" />
+                <PlatformGlyph
+                  id={platform.id}
+                  className="w-7 h-7 text-[#F2CA50] transition-transform duration-200 group-hover:scale-110"
+                />
                 <ExternalLink
                   className="w-4 h-4 text-[#A4A0A8] group-hover:text-[#F2CA50] transition-colors"
                   aria-hidden="true"
@@ -100,7 +104,7 @@ export const ConnectPage: React.FC = () => {
             Follow Direct
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold text-[#F4F1EA]">
-            Social Channels
+            <SplitText text="Social Channels" mode="words" />
           </h2>
         </div>
 
@@ -111,10 +115,13 @@ export const ConnectPage: React.FC = () => {
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="gsap-stagger-item group border border-white/15 bg-[#1B1A1F] p-6 sm:p-8 flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F2CA50]/60"
+              className="gsap-stagger-item card-gold-hover group border border-white/15 bg-[#1B1A1F] p-6 sm:p-8 flex items-center justify-between gap-4"
             >
               <div className="flex items-center gap-4 min-w-0">
-                <PlatformGlyph id={social.id} className="w-8 h-8 text-[#F2CA50] shrink-0" />
+                <PlatformGlyph
+                  id={social.id}
+                  className="w-8 h-8 text-[#F2CA50] shrink-0 transition-transform duration-200 group-hover:scale-110"
+                />
                 <div className="min-w-0">
                   <h3 className="font-display text-xl font-bold text-[#F4F1EA]">
                     {social.name}

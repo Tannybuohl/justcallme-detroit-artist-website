@@ -11,6 +11,8 @@ import { CountdownTimer } from '../components/CountdownTimer';
 import { SoundCloudEmbed } from '../components/SoundCloudEmbed';
 import { PlatformStrip } from '../components/PlatformStrip';
 import { ResilientImage } from '../components/ResilientImage';
+import { HeroParticles } from '../components/HeroParticles';
+import { SplitText } from '../components/AnimatedText';
 
 export const HomePage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -38,13 +40,11 @@ export const HomePage: React.FC = () => {
             src={ARTWORK.detroitSkyline}
             alt="Detroit Michigan skyline at night"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover opacity-35"
+            data-parallax-y="44"
+            className="w-full h-[112%] -top-[6%] relative object-cover opacity-35"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#141316]/85 via-[#141316]/75 to-[#141316]" />
-          <div
-            className="gsap-hero-glow absolute -top-24 left-1/3 w-[420px] h-[420px] rounded-full opacity-50 blur-[110px]"
-            style={{ background: 'radial-gradient(circle, rgba(242,202,80,0.22) 0%, rgba(177,3,30,0.12) 60%, transparent 100%)' }}
-          />
+          <HeroParticles />
         </div>
 
         <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
@@ -61,8 +61,8 @@ export const HomePage: React.FC = () => {
                   </span>
                 </div>
 
-                <h1 className="gsap-hero-stagger font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F2CA50] leading-[1.08]">
-                  Clap Back
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F2CA50] leading-[1.08]">
+                  <SplitText text="Clap Back" mode="chars" />
                 </h1>
 
                 <p className="gsap-hero-stagger mt-4 font-display text-lg sm:text-xl text-[#F4F1EA]">
@@ -95,12 +95,13 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* Clap Back Single Cover Spotlight */}
-              <div className="gsap-hero-stagger mt-10 pt-8 border-t border-white/10 flex items-center gap-5">
-                <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 border border-[#F2CA50]/40">
+              <div className="gsap-hero-stagger group mt-10 pt-8 border-t border-white/10 flex items-center gap-5">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 border border-[#F2CA50]/40 overflow-hidden">
                   <ResilientImage
                     src={ARTWORK.clapBack}
                     alt="Clap Back single cover artwork with Detroit skyline at night, gold chain, and gold serif lettering"
                     title="CLAP BACK"
+                    className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                     containerClassName="w-full h-full bg-[#1B1A1F]"
                   />
                 </div>
@@ -152,11 +153,15 @@ export const HomePage: React.FC = () => {
       <section className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-white/10">
         <div className="gsap-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           <div className="lg:col-span-5 flex flex-col">
-            <div className="border border-[#F2CA50]/35 bg-[#1B1A1F] p-3 h-full flex items-center">
+            <div
+              data-parallax-y="-20"
+              className="gsap-clip-reveal group card-gold-hover border border-[#F2CA50]/35 bg-[#1B1A1F] p-3 h-full flex items-center overflow-hidden"
+            >
               <ResilientImage
                 src={ARTWORK.nowTheySeeingMe}
                 alt="NOW THEY SEEING ME album cover — gold chain bent into an open eye with Detroit skyline inside the iris and red lightning"
                 title="NOW THEY SEEING ME"
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 containerClassName="w-full aspect-square bg-[#141316]"
               />
             </div>
@@ -172,7 +177,10 @@ export const HomePage: React.FC = () => {
                 <span>{ARTIST_INFO.debutAlbum.label}</span>
               </div>
 
-              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4F1EA] leading-tight">
+              <h2
+                data-scramble-text={ARTIST_INFO.debutAlbum.title}
+                className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4F1EA] leading-tight"
+              >
                 {ARTIST_INFO.debutAlbum.title}
               </h2>
 
@@ -221,7 +229,7 @@ export const HomePage: React.FC = () => {
               Fresh From SoundCloud
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#F4F1EA]">
-              Latest Tracks
+              <SplitText text="Latest Tracks" mode="words" />
             </h2>
           </div>
           <Link
@@ -248,7 +256,10 @@ export const HomePage: React.FC = () => {
               <p className="font-mono text-xs uppercase tracking-widest text-[#F2CA50]">
                 Detroit, Michigan · {ARTIST_INFO.label}
               </p>
-              <blockquote className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F4F1EA] leading-snug">
+              <blockquote
+                data-scramble-text={`“${ARTIST_INFO.quotes[0]}”`}
+                className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F4F1EA] leading-snug"
+              >
                 “{ARTIST_INFO.quotes[0]}”
               </blockquote>
               <p className="mt-4 text-base text-[#A4A0A8] leading-relaxed max-w-2xl">
@@ -275,7 +286,7 @@ export const HomePage: React.FC = () => {
             Most Played Records
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#F4F1EA]">
-            New here? Start with these
+            <SplitText text="New here? Start with these" mode="words" />
           </h2>
         </div>
 
@@ -301,7 +312,7 @@ export const HomePage: React.FC = () => {
                 <span>Release Alert</span>
               </div>
               <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-[#F4F1EA]">
-                Get notified the second NOW THEY SEEING ME drops
+                <SplitText text="Get notified the second NOW THEY SEEING ME drops" mode="words" />
               </h2>
               <p className="mt-2 text-sm sm:text-base text-[#A4A0A8]">
                 December 24, 2026 · 13 songs · No Walls Records.

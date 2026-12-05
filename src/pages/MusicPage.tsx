@@ -11,6 +11,8 @@ import { SoundCloudEmbed } from '../components/SoundCloudEmbed';
 import { PlatformStrip } from '../components/PlatformStrip';
 import { CountdownTimer } from '../components/CountdownTimer';
 import { ResilientImage } from '../components/ResilientImage';
+import { SplitText } from '../components/AnimatedText';
+import { MarqueeTicker } from '../components/MarqueeTicker';
 
 export const MusicPage: React.FC = () => {
   const cyberMondayTrack = FULL_CATALOG[0];
@@ -31,7 +33,7 @@ export const MusicPage: React.FC = () => {
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#F2CA50]">
-              Clap Back
+              <SplitText text="Clap Back" mode="chars" />
             </h1>
             <p className="mt-3 text-base text-[#A4A0A8] leading-relaxed max-w-xl">
               {ARTIST_INFO.clapBack.fullTitle}. Watch and stream the official release directly via YouTube.
@@ -49,11 +51,12 @@ export const MusicPage: React.FC = () => {
               </a>
             </div>
 
-            <div className="mt-8 w-44 border border-[#F2CA50]/35 bg-[#1B1A1F] p-2">
+            <div className="gsap-clip-reveal group mt-8 w-44 border border-[#F2CA50]/35 bg-[#1B1A1F] p-2 overflow-hidden">
               <ResilientImage
                 src={ARTWORK.clapBack}
                 alt="Clap Back single artwork"
                 title="CLAP BACK"
+                className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                 containerClassName="aspect-square bg-[#141316]"
               />
             </div>
@@ -79,11 +82,15 @@ export const MusicPage: React.FC = () => {
       {/* 2. ALBUM SECTION — NOW THEY SEEING ME + In The Clouds preview */}
       <section className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-b border-white/10">
         <div className="gsap-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-5 border border-[#F2CA50]/35 bg-[#1B1A1F] p-3">
+          <div
+            data-parallax-y="-18"
+            className="gsap-clip-reveal group card-gold-hover lg:col-span-5 border border-[#F2CA50]/35 bg-[#1B1A1F] p-3 overflow-hidden"
+          >
             <ResilientImage
               src={ARTWORK.nowTheySeeingMe}
               alt="NOW THEY SEEING ME album artwork"
               title="NOW THEY SEEING ME"
+              className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               containerClassName="w-full aspect-square bg-[#141316]"
             />
           </div>
@@ -93,7 +100,10 @@ export const MusicPage: React.FC = () => {
               <p className="font-mono text-xs uppercase tracking-widest text-[#F2CA50]">
                 Debut Album · {ARTIST_INFO.debutAlbum.trackCount} Songs · {ARTIST_INFO.debutAlbum.releaseDateLabel}
               </p>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#F4F1EA]">
+              <h2
+                data-scramble-text={ARTIST_INFO.debutAlbum.title}
+                className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#F4F1EA]"
+              >
                 {ARTIST_INFO.debutAlbum.title}
               </h2>
               <p className="mt-3 text-base text-[#A4A0A8]">
@@ -129,6 +139,11 @@ export const MusicPage: React.FC = () => {
         </div>
       </section>
 
+      <MarqueeTicker
+        text="CLAP BACK — OUT NOW — NOW THEY SEEING ME — DEC 24, 2026"
+        reverse
+      />
+
       {/* 3. FULL CATALOG — All 23 tracks newest first with inline SoundCloud embeds */}
       <section className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-white/10">
         <div className="gsap-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -137,7 +152,7 @@ export const MusicPage: React.FC = () => {
               Verified SoundCloud Discography
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#F4F1EA]">
-              Full Catalog
+              <SplitText text="Full Catalog" mode="words" />
             </h2>
           </div>
           <p className="font-mono text-xs uppercase tracking-widest text-[#A4A0A8] tabular-nums">
@@ -145,7 +160,7 @@ export const MusicPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="gsap-stagger-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {FULL_CATALOG.map((track) => (
             <SoundCloudEmbed key={track.slug} track={track} compact />
           ))}
@@ -159,12 +174,12 @@ export const MusicPage: React.FC = () => {
             Key Releases
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#F4F1EA]">
-            Singles &amp; EPs
+            <SplitText text="Singles & EPs" mode="words" />
           </h2>
         </div>
 
         <div className="gsap-stagger-grid grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article className="gsap-stagger-item border border-white/15 bg-[#1B1A1F] p-6 flex flex-col justify-between">
+          <article className="gsap-stagger-item card-gold-hover border border-white/15 bg-[#1B1A1F] p-6 flex flex-col justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-[#F2CA50]">
                 EP · {ARTIST_INFO.ep.year}
@@ -181,7 +196,7 @@ export const MusicPage: React.FC = () => {
             </p>
           </article>
 
-          <article className="gsap-stagger-item border border-white/15 bg-[#1B1A1F] p-6 flex flex-col justify-between">
+          <article className="gsap-stagger-item card-gold-hover border border-white/15 bg-[#1B1A1F] p-6 flex flex-col justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-[#F2CA50]">
                 Flagship Single · 15 Sep 2026
@@ -198,7 +213,7 @@ export const MusicPage: React.FC = () => {
             </p>
           </article>
 
-          <article className="gsap-stagger-item border border-white/15 bg-[#1B1A1F] p-6 flex flex-col justify-between">
+          <article className="gsap-stagger-item card-gold-hover border border-white/15 bg-[#1B1A1F] p-6 flex flex-col justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-[#F2CA50]">
                 The Pain Record · 15 Sep 2026
@@ -224,12 +239,12 @@ export const MusicPage: React.FC = () => {
             Mixtapes &amp; Tapes
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#F4F1EA]">
-            Tapes
+            <SplitText text="Tapes" mode="words" />
           </h2>
         </div>
 
         <div className="gsap-stagger-grid grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article className="gsap-stagger-item border border-[#F2CA50]/35 bg-[#1B1A1F] p-6 sm:p-8 flex flex-col justify-between">
+          <article className="gsap-stagger-item card-gold-hover border border-[#F2CA50]/35 bg-[#1B1A1F] p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#F2CA50]">
                 <Disc3 className="w-4 h-4" aria-hidden="true" />
@@ -255,7 +270,7 @@ export const MusicPage: React.FC = () => {
             </div>
           </article>
 
-          <article className="gsap-stagger-item border border-white/15 bg-[#1B1A1F] p-6 sm:p-8 flex flex-col justify-between">
+          <article className="gsap-stagger-item card-gold-hover border border-white/15 bg-[#1B1A1F] p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-[#A4A0A8]">
                 Upcoming Project · Coming Soon
@@ -287,7 +302,7 @@ export const MusicPage: React.FC = () => {
               YouTube · @JustCallMeDetroit
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#F4F1EA]">
-              Videos
+              <SplitText text="Videos" mode="words" />
             </h2>
             <p className="mt-2 text-sm text-[#A4A0A8]">
               Selected uploads from the official channel — {ARTIST_INFO.totalYouTubeVideos} videos total on YouTube.
@@ -312,7 +327,7 @@ export const MusicPage: React.FC = () => {
               href={video.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="gsap-stagger-item group border border-white/10 bg-[#1B1A1F] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F2CA50]/60 flex items-center justify-between gap-4"
+              className="gsap-stagger-item card-gold-hover group border border-white/10 bg-[#1B1A1F] p-5 flex items-center justify-between gap-4"
             >
               <div className="min-w-0">
                 <h3 className="font-display text-lg font-bold text-[#F4F1EA] group-hover:text-[#F2CA50] transition-colors truncate">

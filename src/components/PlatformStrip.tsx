@@ -1,6 +1,7 @@
 import React from 'react';
 import { PLATFORM_LINKS, PlatformLink } from '../data/artistData';
 import { PlatformGlyph } from './PlatformIcons';
+import { SplitText } from './AnimatedText';
 
 interface PlatformStripProps {
   title?: string;
@@ -22,7 +23,7 @@ export const PlatformStrip: React.FC<PlatformStripProps> = ({
     <div className="gsap-reveal">
       <div className="mb-6">
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F4F1EA]">
-          {title}
+          <SplitText text={title} mode="words" />
         </h2>
         <p className="mt-2 text-sm sm:text-base text-[#A4A0A8] max-w-2xl">
           {subtitle}
@@ -30,7 +31,7 @@ export const PlatformStrip: React.FC<PlatformStripProps> = ({
       </div>
 
       <div
-        className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"
+        className="gsap-stagger-grid grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"
         role="list"
         aria-label="Official platform links"
       >
@@ -41,7 +42,7 @@ export const PlatformStrip: React.FC<PlatformStripProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             role="listitem"
-            className="group flex flex-col items-center justify-center gap-2.5 border border-white/10 bg-[#1B1A1F] px-4 py-5 text-[#F2CA50] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F2CA50]/60 hover:bg-[#222027] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2CA50] min-h-[88px]"
+            className="gsap-stagger-item group card-gold-hover flex flex-col items-center justify-center gap-2.5 border border-white/10 bg-[#1B1A1F] px-4 py-5 text-[#F2CA50] hover:bg-[#222027] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2CA50] min-h-[88px]"
           >
             <PlatformGlyph
               id={platform.id}
